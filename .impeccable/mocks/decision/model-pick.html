@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1440px; height: 900px; overflow: hidden; }
+  body { display: flex; flex-direction: column; background: #1a1c1b; color: #f4f4f2; font-family: "Readex Pro", sans-serif; }
+  header { height: 76px; display: flex; align-items: center; justify-content: space-between; padding: 0 32px; }
+  .logo { font-size: 30px; font-weight: 600; }
+  .tools { display: flex; gap: 18px; font-size: 22px; }
+  main { flex: 1; display: grid; grid-template-columns: 1fr 1fr; min-height: 0; }
+  .price { padding: 28px 40px 20px; display: flex; flex-direction: column; justify-content: flex-end; }
+  .kicker { margin: 0; font-size: 24px; color: #c8c6c1; }
+  .figure { margin: 12px 0 0; font-size: 148px; line-height: 0.86; font-weight: 600; letter-spacing: -0.045em; }
+  .unit { margin: 8px 0 0; font-size: 28px; }
+  nav { display: flex; flex-direction: column; border-right: 1px solid #3a3d3a; }
+  a { flex: 1; display: flex; align-items: center; justify-content: space-between; padding: 0 32px; color: inherit; text-decoration: none; border-bottom: 1px solid #3a3d3a; }
+  a b { display: block; font-size: 40px; font-weight: 600; }
+  a span { display: block; margin-top: 6px; font-size: 22px; color: #c8c6c1; max-width: 420px; }
+  a i { font-style: normal; font-size: 28px; color: #c2452d; }
+  .foot { height: 18px; background: #c2452d; }
+</style>
+</head>
+<body>
+  <header>
+    <div class="logo">جولدكم</div>
+    <div class="tools"><span>العربية</span><span>English</span><span>ملء الشاشة</span></div>
+  </header>
+  <main>
+    <section class="price">
+      <p class="kicker">سعر الذهب الآن · 24K</p>
+      <p class="figure">٢٤٫٨٥٠</p>
+      <p class="unit">ر.ع. للجرام · شراء ٢٣٫٩٠٠</p>
+      <p class="kicker" style="margin-top:28px">حمّل تطبيق جولدكم</p>
+    </section>
+    <nav>
+      <a href="#"><span><b>متاهة الذهب</b><span>اعبر المتاهة وسجّل زمنك وترتيبك.</span></span><i>←</i></a>
+      <a href="#"><span><b>رحلة اقتناء الذهب</b><span>حدّد هدفك وشاهد السبائك تتراكم.</span></span><i>←</i></a>
+      <a href="#"><span><b>محاكاة الاستثمار</b><span>كم كان سيساوي ادخار الجرامات حتى اليوم.</span></span><i>←</i></a>
+    </nav>
+  </main>
+  <div class="foot"></div>
+</body>
+</html>

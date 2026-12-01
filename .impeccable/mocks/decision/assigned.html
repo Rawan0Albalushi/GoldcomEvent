@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;560;650&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1440px; height: 900px; overflow: hidden; }
+  body { display: flex; flex-direction: column; background: #10262c; color: #e7eef0; font-family: "Readex Pro", sans-serif; }
+  header { height: 84px; display: flex; align-items: center; justify-content: space-between; padding: 0 28px; background: #0c1e23; }
+  .logo { font-size: 28px; font-weight: 650; letter-spacing: 0; }
+  .tools { display: flex; gap: 10px; }
+  .tools span { min-height: 48px; display: grid; place-items: center; padding: 0 16px; border: 1px solid #3d5c64; font-size: 22px; }
+  .tools .on { background: #e7eef0; color: #10262c; border-color: #e7eef0; }
+  main { flex: 1; display: grid; grid-template-columns: 1.35fr 0.85fr; min-height: 0; }
+  .price { display: flex; flex-direction: column; justify-content: space-between; padding: 36px 40px 28px; background: #14313a; }
+  .kicker { margin: 0; font-size: 26px; font-weight: 400; color: #b7c9ce; }
+  .figure { margin: 8px 0 0; font-size: 132px; font-weight: 650; line-height: 0.9; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+  .unit { margin: 10px 0 0; font-size: 28px; }
+  .lamp { height: 10px; margin: 22px 0 8px; background: #123038; }
+  .lamp i { display: block; width: 100%; height: 100%; background: #e3a008; }
+  .meta { display: flex; gap: 28px; margin: 0; font-size: 24px; color: #d5e2e6; }
+  .qr { display: flex; align-items: center; gap: 16px; }
+  .code { width: 92px; height: 92px; background: #e7eef0; color: #10262c; display: grid; place-items: center; font-size: 22px; font-weight: 650; }
+  nav { display: flex; flex-direction: column; background: #10262c; }
+  a { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 0 28px; text-decoration: none; color: inherit; border-bottom: 1px solid #234149; }
+  a b { font-size: 36px; font-weight: 650; }
+  a span { font-size: 22px; color: #b7c9ce; }
+  a em { font-style: normal; font-size: 22px; font-weight: 650; color: #e3a008; }
+  a:last-child { border-bottom: 0; background: #e7eef0; color: #10262c; }
+  a:last-child span, a:last-child em { color: #3d5c64; }
+</style>
+</head>
+<body>
+  <header>
+    <div class="logo">جولدكم</div>
+    <div class="tools">
+      <span class="on">العربية</span>
+      <span>English</span>
+      <span>ملء الشاشة</span>
+    </div>
+  </header>
+  <main>
+    <section class="price">
+      <div>
+        <p class="kicker">سعر الذهب الآن · 24K · بيع</p>
+        <p class="figure">٢٤٫٨٥٠</p>
+        <p class="unit">ر.ع. للجرام</p>
+        <div class="lamp" aria-hidden="true"><i></i></div>
+        <p class="meta"><span>شراء ٢٣٫٩٠٠</span><span>المصدر: عرض الجناح</span></p>
+      </div>
+      <div class="qr">
+        <div class="code">QR</div>
+        <div>
+          <b style="font-size:28px">حمّل تطبيق جولدكم</b>
+          <p class="kicker">آب ستور · جوجل بلاي</p>
+        </div>
+      </div>
+    </section>
+    <nav>
+      <a href="#"><em>٠١</em><b>متاهة الذهب</b><span>اعبر المتاهة وسجّل زمنك وترتيبك.</span></a>
+      <a href="#"><em>٠٢</em><b>رحلة اقتناء الذهب</b><span>حدّد هدفك وشاهد السبائك تتراكم.</span></a>
+      <a href="#"><em>٠٣</em><b>محاكاة الاستثمار</b><span>كم كان سيساوي ادخار الجرامات حتى اليوم.</span></a>
+    </nav>
+  </main>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=Source+Sans+3:wght@600&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1440px; height: 900px; overflow: hidden; }
+  body { display: flex; flex-direction: column; background: #f7f3ec; color: #493220; font-family: "IBM Plex Sans Arabic", "Source Sans 3", sans-serif; }
+  header { height: 84px; display: flex; align-items: center; justify-content: space-between; padding: 0 28px; background: #493220; color: #f7f3ec; }
+  .logo { font-family: "Source Sans 3", sans-serif; font-size: 30px; font-weight: 600; }
+  .tools { display: flex; gap: 8px; }
+  .tools span { min-height: 44px; display: grid; place-items: center; padding: 0 14px; border: 1px solid #d8bc75; font-size: 20px; }
+  main { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 22px; padding: 28px; }
+  .price, .card { background: #fffcf8; border: 1px solid #e6d3b8; border-radius: 8px; }
+  .price { padding: 28px; display: flex; flex-direction: column; justify-content: space-between; }
+  .kicker { margin: 0; font-size: 22px; color: #82502e; }
+  .figure { margin: 8px 0 0; font-size: 84px; line-height: 0.95; font-weight: 600; }
+  .gold { height: 8px; width: 120px; margin-top: 16px; background: #d8bc75; }
+  .cards { display: flex; flex-direction: column; gap: 16px; }
+  .card { flex: 1; padding: 22px 24px; display: flex; flex-direction: column; justify-content: center; }
+  .card b { font-size: 32px; }
+  .card span { margin-top: 6px; font-size: 20px; color: #82502e; }
+</style>
+</head>
+<body>
+  <header>
+    <div class="logo">GOLDCOM</div>
+    <div class="tools"><span>العربية</span><span>English</span><span>ملء الشاشة</span></div>
+  </header>
+  <main>
+    <section class="price">
+      <div>
+        <p class="kicker">سعر الذهب الآن · 24K</p>
+        <p class="figure">٢٤٫٨٥٠</p>
+        <p class="kicker">ر.ع. للجرام · شراء ٢٣٫٩٠٠</p>
+        <div class="gold"></div>
+      </div>
+      <p class="kicker">حمّل تطبيق جولدكم · آب ستور · جوجل بلاي</p>
+    </section>
+    <div class="cards">
+      <article class="card"><b>متاهة الذهب</b><span>اعبر المتاهة وسجّل زمنك وترتيبك.</span></article>
+      <article class="card"><b>رحلة اقتناء الذهب</b><span>حدّد هدفك وشاهد السبائك تتراكم.</span></article>
+      <article class="card"><b>محاكاة الاستثمار</b><span>كم كان سيساوي ادخار الجرامات حتى اليوم.</span></article>
+    </div>
+  </main>
+</body>
+</html>
