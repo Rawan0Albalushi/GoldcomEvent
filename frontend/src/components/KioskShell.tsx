@@ -23,6 +23,7 @@ export function KioskShell() {
     location.pathname.startsWith("/maze") ? t.maze.title
     : location.pathname.startsWith("/journey") ? t.journey.title
     : location.pathname.startsWith("/invest") ? t.invest.title
+    : location.pathname.startsWith("/sharia") ? t.sharia.title
     : t.brand;
   const idleSeconds = boot?.settings.idleSeconds ?? 90;
   const languages = boot?.settings.languages ?? ["ar", "en"];

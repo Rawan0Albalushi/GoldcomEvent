@@ -6,6 +6,7 @@ import { HomePage } from "./pages/HomePage";
 import { InvestPage } from "./pages/InvestPage";
 import { JourneyPage } from "./pages/JourneyPage";
 import { MazePage } from "./pages/MazePage";
+import { ShariaPage } from "./pages/ShariaPage";
 import {
   AdminShell,
   ContentPage,
@@ -28,6 +29,7 @@ export default function App() {
               <Route path="maze" element={<MazePage />} />
               <Route path="journey" element={<JourneyPage />} />
               <Route path="invest" element={<InvestPage />} />
+              <Route path="sharia" element={<ShariaPage />} />
             </Route>
             <Route path="admin/login" element={<LoginPage />} />
             <Route path="admin" element={<AdminShell />}>

@@ -1,0 +1,21 @@
+import { jsx as _jsx } from "react/jsx-runtime";
+const FALLING_BARS = [
+    { x: "4%", size: "2rem", duration: "18s", delay: "-4s", tilt: "-16deg", drift: "22px", opacity: "0.34" },
+    { x: "12%", size: "1.45rem", duration: "15s", delay: "-11s", tilt: "12deg", drift: "-16px", opacity: "0.22" },
+    { x: "21%", size: "1.7rem", duration: "21s", delay: "-7s", tilt: "-8deg", drift: "14px", opacity: "0.18" },
+    { x: "71%", size: "1.55rem", duration: "17s", delay: "-13s", tilt: "18deg", drift: "-20px", opacity: "0.24" },
+    { x: "82%", size: "2.15rem", duration: "19s", delay: "-2s", tilt: "-12deg", drift: "18px", opacity: "0.32" },
+    { x: "91%", size: "1.35rem", duration: "14s", delay: "-9s", tilt: "8deg", drift: "-12px", opacity: "0.2" },
+    { x: "47%", size: "1.25rem", duration: "23s", delay: "-16s", tilt: "-6deg", drift: "10px", opacity: "0.14" },
+];
+export function FallingBars() {
+    return (_jsx("div", { className: "bar-fall", "aria-hidden": "true", children: FALLING_BARS.map((bar) => (_jsx("span", { className: "fall-bar", style: {
+                "--x": bar.x,
+                "--size": bar.size,
+                "--duration": bar.duration,
+                "--delay": bar.delay,
+                "--tilt": bar.tilt,
+                "--drift": bar.drift,
+                "--opacity": bar.opacity,
+            } }, bar.x))) }));
+}

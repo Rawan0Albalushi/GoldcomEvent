@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen } from "lucide-react";
 import { ExperienceFoot } from "../components/ExperienceFoot";
 import { PriceBoard } from "../components/PriceBoard";
 import { useKiosk } from "../kiosk/context";
@@ -43,6 +43,19 @@ export function HomePage() {
       {boot && showPrices ? (
         <PriceBoard prices={prices} onPrices={setPrices} unavailable={t.unavailable} />
       ) : null}
+
+      <Link className="knowledge" to="/sharia">
+        <span className="knowledge-mark" aria-hidden="true">
+          <BookOpen strokeWidth={1.75} />
+        </span>
+        <span className="knowledge-copy">
+          <strong>{copy.knowledge}</strong>
+          <span>{copy.knowledgeLead}</span>
+        </span>
+        <span className="arrow" aria-hidden="true">
+          {dir === "rtl" ? <ArrowLeft strokeWidth={1.75} /> : <ArrowRight strokeWidth={1.75} />}
+        </span>
+      </Link>
 
       <div className="choices-block">
         <div className="sectionhead">

@@ -1,7 +1,7 @@
-import { useEffect, useMemo, useRef, useState, type FormEvent, type KeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type FormEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { Link, useNavigate } from "react-router-dom";
-import { CircleStop, Phone, Play, UserRound } from "lucide-react";
+import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp, CircleStop, Phone, Play, UserRound } from "lucide-react";
 import { ExperienceFoot } from "../components/ExperienceFoot";
 import { useKiosk } from "../kiosk/context";
 import { useLanguage } from "../i18n/context";
@@ -75,6 +75,7 @@ export function MazePage() {
   const [board, setBoard] = useState<AttemptView[]>([]);
   const [blocked, setBlocked] = useState<AttemptView | null>(null);
   const finishing = useRef(false);
+  const controlMove = useRef<(dx: number, dy: number) => void>(() => undefined);
   const boardRef = useRef<HTMLDivElement>(null);
   const outcomeRef = useRef<HTMLHeadingElement>(null);
   const runRef = useRef(run);
@@ -213,6 +214,28 @@ export function MazePage() {
     stopChase();
     move(dx, dy);
   }
+  controlMove.current = moveByControl;
+
+  useEffect(() => {
+    if (phase !== "play") return;
+    const onKey = (event: globalThis.KeyboardEvent) => {
+      if (phaseRef.current !== "play" || promptRef.current) return;
+      const target = event.target;
+      if (target instanceof HTMLElement && (target.isContentEditable || target.closest("input, textarea, select"))) return;
+      const map: Record<string, [number, number]> = {
+        ArrowUp: [0, -1],
+        ArrowDown: [0, 1],
+        ArrowLeft: [-1, 0],
+        ArrowRight: [1, 0],
+      };
+      const delta = map[event.key];
+      if (!delta) return;
+      event.preventDefault();
+      controlMove.current(delta[0], delta[1]);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [phase]);
 
   function chase() {
     if (phaseRef.current !== "play" || promptRef.current || finishing.current) {
@@ -384,19 +407,6 @@ export function MazePage() {
     navigate("/", { replace: true });
   }
 
-  function onKey(event: KeyboardEvent) {
-    const map: Record<string, [number, number]> = {
-      ArrowUp: [0, -1],
-      ArrowDown: [0, 1],
-      ArrowLeft: [-1, 0],
-      ArrowRight: [1, 0],
-    };
-    const delta = map[event.key];
-    if (!delta) return;
-    event.preventDefault();
-    moveByControl(delta[0], delta[1]);
-  }
-
   const clock =
     phase === "play" && run
       ? formatClock(Math.max(remaining, 0), lang)
@@ -461,7 +471,6 @@ export function MazePage() {
               role="application"
               aria-label={copy.title}
               style={{ gridTemplateColumns: `repeat(${run.cols}, 1fr)` }}
-              onKeyDown={onKey}
               onPointerDown={onPointerDown}
               onPointerMove={onPointerMove}
               onPointerUp={onPointerEnd}
@@ -491,6 +500,20 @@ export function MazePage() {
                   transform: `translate(${run.x * 100}%, ${run.y * 100}%)`,
                 }}
               />
+            </div>
+            <div className="dpad" dir="ltr" role="group" aria-label={copy.move}>
+              <button type="button" className="plate up" onClick={() => moveByControl(0, -1)} aria-label={copy.up}>
+                <ChevronUp aria-hidden="true" strokeWidth={1.75} />
+              </button>
+              <button type="button" className="plate left" onClick={() => moveByControl(-1, 0)} aria-label={copy.left}>
+                <ChevronLeft aria-hidden="true" strokeWidth={1.75} />
+              </button>
+              <button type="button" className="plate right" onClick={() => moveByControl(1, 0)} aria-label={copy.right}>
+                <ChevronRight aria-hidden="true" strokeWidth={1.75} />
+              </button>
+              <button type="button" className="plate down" onClick={() => moveByControl(0, 1)} aria-label={copy.down}>
+                <ChevronDown aria-hidden="true" strokeWidth={1.75} />
+              </button>
             </div>
           </div>
         ) : phase === "done" ? (
@@ -539,15 +562,7 @@ export function MazePage() {
           {board.length === 0 ? (
             <p className="maze-hint">{copy.emptyBoard}</p>
           ) : (
-            <ol className="maze-ranks">
-              {board.map((entry, index) => (
-                <li key={entry.id}>
-                  <span className="maze-place">{formatNumber(index + 1, lang, 0)}</span>
-                  <span className="maze-who">{entry.name}</span>
-                  <span className="maze-time">{entry.timeMs != null ? formatClock(entry.timeMs, lang) : ""}</span>
-                </li>
-              ))}
-            </ol>
+            <WinnerBoard board={board} lang={lang} />
           )}
         </section>
         <ExperienceFoot />
@@ -657,6 +672,41 @@ export function MazePage() {
           </div>
         </MazeDialog>
       ) : null}
+    </div>
+  );
+}
+
+function WinnerBoard({ board, lang }: { board: AttemptView[]; lang: "ar" | "en" }) {
+  const labels: Record<number, string> = {
+    1: lang === "ar" ? "بطل التحدي" : "Challenge champion",
+    2: lang === "ar" ? "المركز الثاني" : "Second place",
+    3: lang === "ar" ? "المركز الثالث" : "Third place",
+  };
+  const tone: Record<number, string> = { 1: "is-first", 2: "is-second", 3: "is-third" };
+  const top = board.slice(0, 3).map((entry, index) => ({
+    entry,
+    place: entry.rank ?? index + 1,
+  }));
+  const visual = [3, 1, 2]
+    .map((place) => top.find((item) => item.place === place))
+    .filter((item): item is (typeof top)[number] => item != null);
+
+  return (
+    <div className="maze-podium">
+      <ol className="maze-podium-row">
+        {visual.map(({ entry, place }) => (
+          <li key={entry.id} className={tone[place] ?? "is-second"}>
+            <span className="maze-medal">{formatNumber(place, lang, 0)}</span>
+            <span className="maze-tag">{labels[place] ?? ""}</span>
+            <span className="maze-who">{entry.name}</span>
+            <bdi className="maze-time" dir="ltr">{entry.timeMs != null ? formatClock(entry.timeMs, lang) : ""}</bdi>
+            <span className="maze-step" aria-hidden="true">
+              <span>{String(place).padStart(2, "0")}</span>
+            </span>
+          </li>
+        ))}
+      </ol>
+      <div className="maze-podium-base" aria-hidden="true" />
     </div>
   );
 }

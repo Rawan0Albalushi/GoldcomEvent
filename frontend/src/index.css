@@ -394,7 +394,9 @@ html:-webkit-full-screen .beam {
 .control:active,
 .primary:active,
 .tile:active,
-.rate:active {
+.rate:active,
+.knowledge:active,
+.sharia-topic:active {
   transform: scale(0.98);
 }
 .idle-bar {
@@ -897,6 +899,150 @@ html:-webkit-full-screen .beam {
 .arrow svg {
   width: 22px;
   height: 22px;
+}
+
+.knowledge {
+  display: flex;
+  align-items: center;
+  gap: 1rem 1.15rem;
+  min-height: 5.75rem;
+  padding: 0.95rem 1.15rem;
+  border-radius: 16px;
+  background: #493220;
+  color: #fff9ee;
+  text-decoration: none;
+  box-shadow: 0 12px 28px #49322022;
+}
+.knowledge-mark {
+  display: grid;
+  width: 3.25rem;
+  height: 3.25rem;
+  flex: none;
+  place-items: center;
+  border-radius: 12px;
+  background: #d8bc75;
+  color: #493220;
+}
+.knowledge-mark svg {
+  width: 1.45rem;
+  height: 1.45rem;
+}
+.knowledge-copy {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+.knowledge-copy strong {
+  font-size: clamp(1.25rem, 1.08rem + 0.55cqi, 1.7rem);
+  font-weight: 600;
+  line-height: 1.25;
+}
+.knowledge-copy span {
+  color: #e4c7a5;
+  font-size: clamp(0.95rem, 0.9rem + 0.15cqi, 1.05rem);
+  line-height: 1.45;
+}
+.knowledge .arrow {
+  border-color: #d8bc75;
+  background: transparent;
+  color: #d8bc75;
+}
+@media (hover: hover) {
+  .knowledge:hover {
+    background: #5c4030;
+  }
+  .knowledge:hover .arrow {
+    background: #d8bc75;
+    color: #493220;
+  }
+}
+
+.sharia-desk {
+  display: grid;
+  grid-template-columns: minmax(12.5rem, 16.5rem) minmax(0, 1fr);
+  gap: clamp(1rem, 0.5rem + 1.2cqi, 2rem);
+  align-items: start;
+  width: min(100%, 68rem);
+  margin-inline: auto;
+}
+.sharia-topics {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.sharia-topic {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 52px;
+  padding: 0.7rem 0.9rem;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: #633f27;
+  font: inherit;
+  font-weight: 600;
+  text-align: start;
+}
+.sharia-topic svg {
+  width: 1.35rem;
+  height: 1.35rem;
+  flex: none;
+}
+.sharia-topic[aria-selected="true"] {
+  background: #493220;
+  color: #fff9ee;
+}
+@media (hover: hover) {
+  .sharia-topic:hover {
+    background: #f3e6d4;
+  }
+  .sharia-topic[aria-selected="true"]:hover {
+    background: #5c4030;
+  }
+}
+.sharia-sheet {
+  min-width: 0;
+  padding: clamp(1.35rem, 1rem + 1.1cqi, 2.35rem);
+  border-radius: 18px;
+  background: #fffdf8;
+  box-shadow: 0 8px 28px #4932200f;
+  animation: enter 0.35s ease both;
+}
+.sharia-sheet h2 {
+  margin: 0 0 1.35rem;
+  font-size: clamp(1.6rem, 1.25rem + 0.9cqi, 2.15rem);
+}
+.sharia-qa + .sharia-qa {
+  margin-top: 1.35rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid #e8ddce;
+}
+.sharia-qa h3 {
+  margin: 0;
+  font-size: clamp(1.15rem, 1.05rem + 0.3cqi, 1.4rem);
+  font-weight: 600;
+  line-height: 1.5;
+}
+.sharia-qa p {
+  margin: 0.7rem 0 0;
+  max-width: 62ch;
+  padding-inline-start: 0.9rem;
+  border-inline-start: 3px solid #d8bc75;
+  color: #633f27;
+  font-size: clamp(1.05rem, 1rem + 0.15cqi, 1.2rem);
+  line-height: 1.75;
+}
+@container experience (max-width: 760px) {
+  .sharia-desk {
+    grid-template-columns: 1fr;
+  }
+  .sharia-topics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .foot {
@@ -1602,7 +1748,42 @@ html.layout-tall .layout {
   color: #9e342c;
 }
 .maze-page .mazegrid {
+  grid-template-columns: auto auto;
   justify-content: center;
+  align-items: center;
+  gap: clamp(1.5rem, 3vw, 3.5rem);
+}
+.maze-page .dpad {
+  display: grid;
+  grid-template-columns: repeat(3, 64px);
+  grid-template-areas:
+    ". up ."
+    "left . right"
+    ". down .";
+  gap: 10px;
+  direction: ltr;
+}
+.maze-page .plate {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border: 0;
+  border-radius: 12px;
+  background: #493220;
+  color: #fff9ee;
+  touch-action: manipulation;
+}
+.maze-page .plate svg {
+  width: 22px;
+  height: 22px;
+}
+.maze-page .plate.up { grid-area: up; }
+.maze-page .plate.left { grid-area: left; }
+.maze-page .plate.right { grid-area: right; }
+.maze-page .plate.down { grid-area: down; }
+.maze-page .plate:active {
+  background: #2c2118;
 }
 .maze-page .maze-board,
 .maze-well {
@@ -1790,36 +1971,138 @@ html.layout-tall .layout {
   font-size: 1.05rem;
   font-weight: 600;
 }
-.maze-ranks {
+.maze-podium-row {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem 1.5rem;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 0.75rem;
+  direction: ltr;
   margin: 0;
-  padding: 0;
+  padding: 1.4rem 0 0;
   list-style: none;
 }
-.maze-ranks li {
+.maze-podium li {
   display: flex;
-  align-items: baseline;
-  gap: 0.5rem;
+  flex-direction: column;
+  align-items: center;
+  width: 33.33%;
   min-width: 0;
-  max-width: 100%;
+  direction: rtl;
+  text-align: center;
+  animation: maze-podium-rise 0.65s both;
 }
-.maze-place {
+.maze-podium li:nth-child(1) { animation-delay: 0.15s; }
+.maze-podium li:nth-child(3) { animation-delay: 0.25s; }
+.maze-medal {
+  display: grid;
+  width: 3.4rem;
+  height: 3.4rem;
+  place-items: center;
+  margin-bottom: 0.75rem;
+  border: 1px solid #b7aa96;
+  border-radius: 50%;
+  background: #e5ded1;
+  color: #493220;
+  font-size: 1.45rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  box-shadow: 0 5px 12px #49322012;
+}
+.maze-podium li.is-first .maze-medal {
+  width: 4.5rem;
+  height: 4.5rem;
+  border-color: #c99b55;
+  background: linear-gradient(135deg, #f7e5ad, #d8bc75 60%, #aa6537);
+  font-size: 1.85rem;
+}
+.maze-podium li.is-third .maze-medal {
+  border-color: #cb844b;
+  background: #e7c5a9;
+}
+.maze-tag {
+  min-height: 1.15rem;
   color: #82502e;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
+  font-size: 0.75rem;
 }
-.maze-who {
-  max-width: 12rem;
+.maze-podium li.is-first .maze-tag {
+  font-weight: 700;
+}
+.maze-podium .maze-who {
+  display: -webkit-box;
   overflow: hidden;
-  font-weight: 600;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  margin: 0.5rem 0 0;
+  font-size: clamp(1rem, 0.85rem + 0.6vw, 1.45rem);
+  font-weight: 700;
+  line-height: 1.3;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
 }
-.maze-time {
-  color: #633f27;
+.maze-podium .maze-time {
+  margin: 0.15rem 0 0;
+  color: #493220;
+  font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.5rem);
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+.maze-step {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  width: 100%;
+  height: 5.75rem;
+  place-items: center;
+  margin-top: 1.1rem;
+  overflow: hidden;
+  border-radius: 12px 12px 0 0;
+  background: #e5d9c6;
+  color: #82502e;
+  font-size: 2rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.maze-step span {
+  position: relative;
+  z-index: 1;
+}
+.maze-podium li.is-first .maze-step {
+  height: 9.05rem;
+  background: linear-gradient(120deg, #493220, #82502e);
+  color: #f5e3b6;
+}
+.maze-podium li.is-first .maze-step::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: url("/brand/identity/pattern.png");
+  background-repeat: repeat;
+  background-size: 128px 128px;
+  opacity: 0.34;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+.maze-podium li.is-third .maze-step {
+  height: 4.05rem;
+  background: #e5c5a9;
+}
+.maze-podium-base {
+  height: 5px;
+  border-radius: 3px;
+  background: #493220;
+}
+@keyframes maze-podium-rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+@media (max-width: 520px) {
+  .maze-podium-row { gap: 0.4rem; }
+  .maze-medal { width: 2.6rem; height: 2.6rem; margin-bottom: 0.45rem; font-size: 1.1rem; }
+  .maze-podium li.is-first .maze-medal { width: 3.3rem; height: 3.3rem; font-size: 1.35rem; }
+  .maze-step { height: 4.4rem; font-size: 1.35rem; }
+  .maze-podium li.is-first .maze-step { height: 6.6rem; }
+  .maze-podium li.is-third .maze-step { height: 3.2rem; }
 }
 .maze-scrim {
   position: fixed;
@@ -1914,11 +2197,24 @@ html.layout-tall .layout {
     border-color: #9e342c;
     color: #9e342c;
   }
+  .maze-page .plate:hover {
+    background: #633f27;
+  }
   .maze-quiet:hover {
     background: #f6f0e6;
   }
   .maze-danger:hover {
     background: #872820;
+  }
+}
+@media (max-width: 680px) {
+  .maze-page .mazegrid {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+  .maze-page .maze-board,
+  .maze-well {
+    width: min(78vw, calc(100dvh - 30rem), 320px);
   }
 }
 @media (max-width: 560px) {

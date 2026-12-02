@@ -1,5 +1,12 @@
 export type Lang = "ar" | "en";
 
+export type ShariaTopicId = "possession" | "allocation" | "zakat" | "storage" | "sale";
+
+export type ShariaAnswer = {
+  question: string;
+  answer: string;
+};
+
 export type Messages = {
   brand: string;
   skip: string;
@@ -42,6 +49,15 @@ export type Messages = {
     ios: string;
     android: string;
     qr: string;
+    knowledge: string;
+    knowledgeLead: string;
+  };
+  sharia: {
+    title: string;
+    lead: string;
+    topicsLabel: string;
+    topics: Record<ShariaTopicId, string>;
+    entries: Record<ShariaTopicId, ShariaAnswer[]>;
   };
   maze: {
     title: string;
@@ -54,6 +70,11 @@ export type Messages = {
     phoneError: string;
     steps: string;
     hint: string;
+    move: string;
+    up: string;
+    down: string;
+    left: string;
+    right: string;
     elapsed: string;
     remaining: string;
     won: string;
@@ -264,6 +285,72 @@ export const messages: Record<Lang, Messages> = {
       ios: "آب ستور",
       android: "جوجل بلاي",
       qr: "رمز تحميل التطبيق",
+      knowledge: "المعرفة الشرعية",
+      knowledgeLead: "أسئلة عن القبض، الزكاة، وضوابط البيع.",
+    },
+    sharia: {
+      title: "المعرفة الشرعية",
+      lead: "إجابات مختصرة عن تملك الذهب: القبض، التخصيص، الزكاة، التخزين، والبيع.",
+      topicsLabel: "موضوعات المعرفة الشرعية",
+      topics: {
+        possession: "القبض",
+        allocation: "التخصيص",
+        zakat: "الزكاة",
+        storage: "التخزين",
+        sale: "ضوابط البيع",
+      },
+      entries: {
+        possession: [
+          {
+            question: "ما المقصود بالقبض عند شراء الذهب؟",
+            answer: "هو استلام الذهب فعليًا أو تخصيصه للمشتري وتمكينه من التصرف به.",
+          },
+          {
+            question: "ما الفرق بين أن يكون لك ذهب مخصص باسمك ووزنه ورقمه التسلسلي، وبين أن يكون رصيداً عاماً غير محدد؟",
+            answer: "القبض الشرعي يكون باستلام السبيكة فعليًا أو بتخصيصها لك وتمكينك من التصرف بها.",
+          },
+        ],
+        allocation: [
+          {
+            question: "ما معنى أن تكون السبيكة مخصّصة لك بعينها؟",
+            answer: "أي أن تكون السبيكة محددة باسمك ووزنها ورقمها التسلسلي، وتكون ملكًا لك وحدك.",
+          },
+          {
+            question: "لو اشتريت سبيكة ذهب أونلاين، متى يتحقق القبض الشرعي وتصبح ملكيتك كاملة للتصرف بها؟",
+            answer: "عند تخصيص السبيكة باسمك وتمكينك من استلامها أو التصرف بها فعليًا.",
+          },
+        ],
+        zakat: [
+          {
+            question: "متى تجب الزكاة في الذهب؟",
+            answer: "تجب الزكاة إذا بلغ الذهب النصاب (85 جرامًا تقريبًا) ومرّ عليه حول هجري كامل، ومقدارها 2.5%.",
+          },
+          {
+            question: "ما الفرق بين أن يكون لك ذهب مخصص باسمك ووزنه ورقمه التسلسلي، وبين أن يكون رصيداً عاماً غير محدد؟",
+            answer: "التخصيص يثبت ملكيتك لسبيكة محددة، أما الرصيد العام فلا يحدد سبيكة بعينها.",
+          },
+        ],
+        storage: [
+          {
+            question: "هل يؤثر حفظ الذهب عند جهة موثوقة على ملكيتك له؟",
+            answer: "لا، تبقى ملكية الذهب لصاحبه حتى لو تم حفظه لدى جهة موثوقة.",
+          },
+          {
+            question: "لماذا يُعد التخزين الآمن والموثق عاملاً مهماً عند اقتناء السبائك لفترات طويلة؟",
+            answer: "لأنه يحمي السبيكة من الفقد أو التلف ويحافظ على سلامتها وبياناتها.",
+          },
+        ],
+        sale: [
+          {
+            question: "ما الضوابط التي ينبغي مراعاتها عند بيع الذهب؟",
+            answer: "التأكد من عيار الذهب ووزنه، ومعرفة سعره، والالتزام بأحكام الشريعة الإسلامية.",
+          },
+          {
+            question: "عند بيع الذهب أو شرائه مقابل النقد، ما أبرز الضوابط التي تضمن سلامة المعاملة شرعاً؟",
+            answer: "يشترط التقابض الفوري، مع وضوح وزن الذهب وعياره وسعره دون تأجيل.",
+          },
+        ],
+      },
     },
     maze: {
       title: "متاهة الذهب",
@@ -275,7 +362,12 @@ export const messages: Record<Lang, Messages> = {
       nameError: "اكتب الاسم كاملًا.",
       phoneError: "أدخل رقم هاتف عُماني من 8 أرقام.",
       steps: "الخطوات",
-      hint: "اسحب إصبعك على المتاهة.",
+      hint: "اسحب إصبعك على المتاهة، أو استخدم الأسهم.",
+      move: "اتجاه الحركة",
+      up: "أعلى",
+      down: "أسفل",
+      left: "يسار",
+      right: "يمين",
       elapsed: "الوقت",
       remaining: "المتبقي",
       won: "وصلت إلى الذهب",
@@ -484,6 +576,72 @@ export const messages: Record<Lang, Messages> = {
       ios: "App Store",
       android: "Google Play",
       qr: "App download code",
+      knowledge: "Shariah answers",
+      knowledgeLead: "Possession, zakat, storage, and sale.",
+    },
+    sharia: {
+      title: "Shariah answers",
+      lead: "Short answers on owning gold: possession, allocation, zakat, storage, and sale.",
+      topicsLabel: "Shariah topics",
+      topics: {
+        possession: "Possession",
+        allocation: "Allocation",
+        zakat: "Zakat",
+        storage: "Storage",
+        sale: "Selling",
+      },
+      entries: {
+        possession: [
+          {
+            question: "What does possession mean when buying gold?",
+            answer: "It means physically receiving the gold, or allocating it to the buyer and enabling them to dispose of it.",
+          },
+          {
+            question: "What is the difference between gold allocated in your name, with its weight and serial number, and an unspecified general balance?",
+            answer: "Valid possession is receiving the bar physically, or allocating it to you and enabling you to dispose of it.",
+          },
+        ],
+        allocation: [
+          {
+            question: "What does it mean for a bar to be allocated to you specifically?",
+            answer: "The bar is identified by your name, its weight, and its serial number, and it belongs to you alone.",
+          },
+          {
+            question: "If you buy a gold bar online, when is possession complete so you fully own it and can dispose of it?",
+            answer: "When the bar is allocated in your name and you can receive it or dispose of it in practice.",
+          },
+        ],
+        zakat: [
+          {
+            question: "When is zakat due on gold?",
+            answer: "Zakat is due when the gold reaches the nisab (about 85 grams) and a full lunar year has passed. The rate is 2.5%.",
+          },
+          {
+            question: "What is the difference between gold allocated in your name, with its weight and serial number, and an unspecified general balance?",
+            answer: "Allocation establishes your ownership of a specific bar. A general balance does not identify a particular bar.",
+          },
+        ],
+        storage: [
+          {
+            question: "Does keeping gold with a trusted party affect your ownership?",
+            answer: "No. The gold remains the owner's property even when a trusted party stores it.",
+          },
+          {
+            question: "Why does secure, documented storage matter when holding bars for a long time?",
+            answer: "It protects the bar from loss or damage and preserves its condition and records.",
+          },
+        ],
+        sale: [
+          {
+            question: "What should be observed when selling gold?",
+            answer: "Confirm the karat and the weight, know the price, and follow Islamic rulings.",
+          },
+          {
+            question: "When gold is bought or sold for cash, what keeps the transaction sound?",
+            answer: "The exchange must be immediate, with the weight, karat, and price clear, and without deferral.",
+          },
+        ],
+      },
     },
     maze: {
       title: "Gold maze",
@@ -495,7 +653,12 @@ export const messages: Record<Lang, Messages> = {
       nameError: "Enter the full name.",
       phoneError: "Enter an 8-digit Oman phone number.",
       steps: "Steps",
-      hint: "Drag a finger across the maze.",
+      hint: "Drag a finger across the maze, or use the arrows.",
+      move: "Move",
+      up: "Up",
+      down: "Down",
+      left: "Left",
+      right: "Right",
       elapsed: "Time",
       remaining: "Left",
       won: "You reached the gold",
