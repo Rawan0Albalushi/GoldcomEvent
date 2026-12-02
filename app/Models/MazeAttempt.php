@@ -48,6 +48,12 @@ class MazeAttempt extends Model
     use HasFactory;
 
     /**
+     * National numbers from the TRA plan of 14 September 2025: mobiles and geographic lines.
+     * Toll-free, premium, and IoT ranges are excluded.
+     */
+    public const OMAN_NATIONAL_NUMBER = '^(?:7[124-9]\d{6}|90[1-9]\d{5}|9[1-9]\d{6}|2[1-6]\d{6})$';
+
+    /**
      * @return array<string, string>
      */
     protected function casts(): array
@@ -62,6 +68,12 @@ class MazeAttempt extends Model
 
     public static function normalizePhone(string $phone): string
     {
+        $phone = strtr($phone, [
+            '٠' => '0', '١' => '1', '٢' => '2', '٣' => '3', '٤' => '4',
+            '٥' => '5', '٦' => '6', '٧' => '7', '٨' => '8', '٩' => '9',
+            '۰' => '0', '۱' => '1', '۲' => '2', '۳' => '3', '۴' => '4',
+            '۵' => '5', '۶' => '6', '۷' => '7', '۸' => '8', '۹' => '9',
+        ]);
         $digits = preg_replace('/\D+/', '', $phone) ?? '';
 
         if (str_starts_with($digits, '00968') && strlen($digits) > 5) {

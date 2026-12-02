@@ -29,7 +29,7 @@ class StartMazeRequest extends FormRequest
     {
         return [
             'name' => ['required', 'string', 'min:2', 'max:80'],
-            'phone' => ['required', 'regex:/^\d{8,15}$/'],
+            'phone' => ['required', 'regex:/'.MazeAttempt::OMAN_NATIONAL_NUMBER.'/'],
             'marketing' => ['required', 'boolean'],
         ];
     }

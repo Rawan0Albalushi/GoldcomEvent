@@ -1,13 +1,13 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent, type KeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { Link, useNavigate } from "react-router-dom";
-import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp, CircleStop, Phone, Play, UserRound } from "lucide-react";
+import { CircleStop, Phone, Play, UserRound } from "lucide-react";
 import { ExperienceFoot } from "../components/ExperienceFoot";
 import { useKiosk } from "../kiosk/context";
 import { useLanguage } from "../i18n/context";
 import { ApiError, api, type AttemptView } from "../lib/api";
 import { formatClock, formatNumber } from "../lib/format";
-import { EAST, generateMaze, MAZE_LEAVE_EVENT, NORTH, readRun, SOUTH, WEST, writeRun, type MazeRun } from "../lib/maze";
+import { clampPhoneDigits, EAST, generateMaze, isOmanPhone, MAZE_LEAVE_EVENT, NORTH, readRun, SOUTH, WEST, writeRun, type MazeRun } from "../lib/maze";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -311,6 +311,16 @@ export function MazePage() {
 
   async function start(event: FormEvent) {
     event.preventDefault();
+    const nextErrors = {
+      name: name.trim().length < 2 ? copy.nameError : undefined,
+      phone: isOmanPhone(phone) ? undefined : copy.phoneError,
+    };
+    if (nextErrors.name || nextErrors.phone) {
+      setErrors(nextErrors);
+      setFormError("");
+      document.getElementById(nextErrors.name ? "player-name" : "player-phone")?.focus();
+      return;
+    }
     setBusy(true);
     setErrors({});
     setFormError("");
@@ -482,20 +492,6 @@ export function MazePage() {
                 }}
               />
             </div>
-            <div className="dpad" dir="ltr" role="group" aria-label={copy.move}>
-              <button type="button" className="plate up" onClick={() => moveByControl(0, -1)} aria-label={copy.up}>
-                <ChevronUp aria-hidden="true" strokeWidth={1.75} />
-              </button>
-              <button type="button" className="plate left" onClick={() => moveByControl(-1, 0)} aria-label={copy.left}>
-                <ChevronLeft aria-hidden="true" strokeWidth={1.75} />
-              </button>
-              <button type="button" className="plate right" onClick={() => moveByControl(1, 0)} aria-label={copy.right}>
-                <ChevronRight aria-hidden="true" strokeWidth={1.75} />
-              </button>
-              <button type="button" className="plate down" onClick={() => moveByControl(0, 1)} aria-label={copy.down}>
-                <ChevronDown aria-hidden="true" strokeWidth={1.75} />
-              </button>
-            </div>
           </div>
         ) : phase === "done" ? (
           <div className={`maze-result is-${tone}`}>
@@ -589,11 +585,13 @@ export function MazePage() {
                 id="player-phone"
                 value={phone}
                 dir="ltr"
-                inputMode="tel"
+                inputMode="numeric"
                 autoComplete="tel"
+                maxLength={8}
+                placeholder="91234567"
                 aria-invalid={errors.phone ? true : undefined}
                 aria-describedby={errors.phone ? "player-phone-error" : undefined}
-                onChange={(event) => setPhone(event.target.value)}
+                onChange={(event) => setPhone(clampPhoneDigits(event.target.value))}
               />
               {errors.phone ? <p id="player-phone-error" className="field-error" role="alert">{copy.phoneError}</p> : null}
             </div>

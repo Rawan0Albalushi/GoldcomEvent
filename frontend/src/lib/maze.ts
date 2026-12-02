@@ -69,6 +69,30 @@ const RUN_KEY = "goldcom-maze-run";
 
 export const MAZE_LEAVE_EVENT = "goldcom-maze-leave";
 
+const OMAN_NATIONAL_NUMBER = /^(?:7[124-9]\d{6}|90[1-9]\d{5}|9[1-9]\d{6}|2[1-6]\d{6})$/;
+
+function phoneDigits(phone: string): string {
+  return phone
+    .replace(/[٠-٩]/g, (digit) => String("٠١٢٣٤٥٦٧٨٩".indexOf(digit)))
+    .replace(/[۰-۹]/g, (digit) => String("۰۱۲۳۴۵۶۷۸۹".indexOf(digit)))
+    .replace(/\D+/g, "");
+}
+
+export function clampPhoneDigits(phone: string): string {
+  return phoneDigits(phone).slice(0, 8);
+}
+
+export function isOmanPhone(phone: string): boolean {
+  const digits = phoneDigits(phone);
+  const national = digits.startsWith("00968") && digits.length > 5
+    ? digits.slice(5)
+    : digits.startsWith("968") && digits.length > 8
+      ? digits.slice(3)
+      : digits;
+
+  return OMAN_NATIONAL_NUMBER.test(national);
+}
+
 export function readRun(): MazeRun | null {
   try {
     const raw = sessionStorage.getItem(RUN_KEY);

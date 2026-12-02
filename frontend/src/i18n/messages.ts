@@ -56,11 +56,6 @@ export type Messages = {
     hint: string;
     elapsed: string;
     remaining: string;
-    move: string;
-    up: string;
-    down: string;
-    left: string;
-    right: string;
     won: string;
     lost: string;
     rank: string;
@@ -278,16 +273,11 @@ export const messages: Record<Lang, Messages> = {
       marketing: "أوافق على تلقي رسائل من جولدكم",
       start: "ابدأ المتاهة",
       nameError: "اكتب الاسم كاملًا.",
-      phoneError: "أدخل رقم هاتف من 8 أرقام على الأقل.",
+      phoneError: "أدخل رقم هاتف عُماني من 8 أرقام.",
       steps: "الخطوات",
-      hint: "اسحب إصبعك على المتاهة، أو استخدم الأسهم.",
+      hint: "اسحب إصبعك على المتاهة.",
       elapsed: "الوقت",
       remaining: "المتبقي",
-      move: "اتجاه الحركة",
-      up: "أعلى",
-      down: "أسفل",
-      left: "يسار",
-      right: "يمين",
       won: "وصلت إلى الذهب",
       lost: "انتهى الوقت قبل الوصول",
       rank: "ترتيبك",
@@ -338,7 +328,7 @@ export const messages: Record<Lang, Messages> = {
       me: "لنفسي",
       child: "لأبنائي",
       childName: "الاسم",
-      childPlaceholder: "مثلاً: سلطان",
+      childPlaceholder: "مثلاً: أحمد",
       start: "بداية الاستثمار",
       startMonth: "الشهر",
       startYear: "السنة",
@@ -503,16 +493,11 @@ export const messages: Record<Lang, Messages> = {
       marketing: "I agree to hear from Goldcom",
       start: "Start the maze",
       nameError: "Enter the full name.",
-      phoneError: "Enter a phone number of at least 8 digits.",
+      phoneError: "Enter an 8-digit Oman phone number.",
       steps: "Steps",
-      hint: "Drag a finger across the maze, or use the arrows.",
+      hint: "Drag a finger across the maze.",
       elapsed: "Time",
       remaining: "Left",
-      move: "Move",
-      up: "Up",
-      down: "Down",
-      left: "Left",
-      right: "Right",
       won: "You reached the gold",
       lost: "Time ran out before the exit",
       rank: "Your rank",
@@ -563,7 +548,7 @@ export const messages: Record<Lang, Messages> = {
       me: "Myself",
       child: "My children",
       childName: "Name",
-      childPlaceholder: "e.g. Sultan",
+      childPlaceholder: "e.g. Ahmed",
       start: "Investment start",
       startMonth: "Month",
       startYear: "Year",

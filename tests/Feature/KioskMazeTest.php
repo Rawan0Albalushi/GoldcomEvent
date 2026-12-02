@@ -73,6 +73,30 @@ class KioskMazeTest extends TestCase
             ->assertJsonMissingPath('data.0.phone');
     }
 
+    public function test_start_accepts_oman_numbers_and_rejects_others(): void
+    {
+        $accepted = ['9123 4568', '+968 71 234 567', '00968 24 123 456', '٩٨١٢٣٤٥٦'];
+
+        foreach ($accepted as $phone) {
+            $this->postJson('/api/maze/start', [
+                'name' => 'سالم',
+                'phone' => $phone,
+                'marketing' => false,
+            ])->assertCreated();
+        }
+
+        $rejected = ['966512345678', '971501234567', '12345678', '80012345', '73234567', '912345'];
+
+        foreach ($rejected as $phone) {
+            $this->postJson('/api/maze/start', [
+                'name' => 'سالم',
+                'phone' => $phone,
+                'marketing' => false,
+            ])->assertUnprocessable()
+                ->assertJsonPath('errors.phone.0', 'phone_invalid');
+        }
+    }
+
     public function test_start_requires_a_name_and_a_usable_phone(): void
     {
         $this->postJson('/api/maze/start', [

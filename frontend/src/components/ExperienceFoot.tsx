@@ -20,18 +20,20 @@ export function ExperienceFoot() {
     <div className="foot">
       <div className="download">
         <QrCode value={boot.content.appUrl} label={t.homePage.qr} />
-        <p className="download-title">{t.homePage.download}</p>
-      </div>
-      {stores.length > 0 ? (
-        <div className="stores">
-          {stores.map((store) => (
-            <a key={store.id} className="store" href={store.href}>
-              {store.icon}
-              {store.label}
-            </a>
-          ))}
+        <div className="download-copy">
+          <p className="download-title">{t.homePage.download}</p>
+          {stores.length > 0 ? (
+            <div className="stores">
+              {stores.map((store) => (
+                <a key={store.id} className="store" href={store.href}>
+                  {store.icon}
+                  {store.label}
+                </a>
+              ))}
+            </div>
+          ) : null}
         </div>
-      ) : null}
+      </div>
     </div>
   );
 }
