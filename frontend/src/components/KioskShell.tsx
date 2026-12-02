@@ -8,7 +8,6 @@ import { useKiosk } from "../kiosk/context";
 import { useLanguage } from "../i18n/context";
 import { api } from "../lib/api";
 import { MAZE_LEAVE_EVENT, readRun, writeRun } from "../lib/maze";
-import type { Lang } from "../i18n/messages";
 
 export function KioskShell() {
   const { boot, error, reload } = useKiosk();

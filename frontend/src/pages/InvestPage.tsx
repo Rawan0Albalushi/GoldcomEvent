@@ -4,7 +4,6 @@ import { ExperienceFoot } from "../components/ExperienceFoot";
 import { GoldChart } from "../components/GoldChart";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { useKiosk } from "../kiosk/context";
 import { useLanguage } from "../i18n/context";
 import { fill } from "../i18n/messages";
 import { api, track, type MonthlyPrices } from "../lib/api";
@@ -26,7 +25,6 @@ function monthName(month: number, lang: "ar" | "en") {
 }
 
 export function InvestPage() {
-  const { boot } = useKiosk();
   const { lang, t } = useLanguage();
   const copy = t.invest;
   const [who, setWho] = useState("me");
