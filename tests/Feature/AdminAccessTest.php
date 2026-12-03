@@ -96,7 +96,11 @@ class AdminAccessTest extends TestCase
             ->assertJsonPath('data.0.steps', 12)
             ->assertJsonPath('data.0.timeMs', 1500)
             ->assertJsonPath('data.0.won', true)
-            ->assertJsonPath('data.0.rank', 1);
+            ->assertJsonPath('data.0.rank', 1)
+            ->assertJsonPath('data.0.attemptId', $attempt->id)
+            ->assertJsonPath('summary.current', 0)
+            ->assertJsonPath('summary.winners', 0)
+            ->assertJsonPath('summary.deleted', 1);
 
         $this->assertSame(1, DeletedParticipant::query()->count());
 

@@ -42,7 +42,8 @@ type Stats = {
   investUses: number;
   marketingOptIn: number;
 };
-type Page<T> = { data: T[]; meta: { current_page: number; last_page: number; total: number } };
+type ParticipantSummary = { current: number; winners: number; deleted: number };
+type Page<T> = { data: T[]; meta: { current_page: number; last_page: number; total: number }; summary?: ParticipantSummary };
 
 const selectClass =
   "flex h-12 w-full min-w-0 rounded-md border border-input bg-paper px-3 text-base text-foreground outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/25";
@@ -261,6 +262,7 @@ export function ParticipantsPage() {
   const [query, setQuery] = useState("");
   const [page, setPage] = useState(1);
   const [rows, setRows] = useState<Page<AttemptView> | null>(null);
+  const [summary, setSummary] = useState<ParticipantSummary | null>(null);
   const [pendingId, setPendingId] = useState<number | null>(null);
   const [reloadKey, setReloadKey] = useState(0);
   const [view, setView] = useState<"current" | "history">("current");
@@ -269,7 +271,10 @@ export function ParticipantsPage() {
     const handle = window.setTimeout(() => {
       const path = view === "history" ? "/api/admin/participants/history" : "/api/admin/participants";
       void api<Page<AttemptView>>(`${path}?q=${encodeURIComponent(query)}&page=${page}`)
-        .then(setRows)
+        .then((payload) => {
+          setRows(payload);
+          if (payload.summary) setSummary(payload.summary);
+        })
         .catch(() => undefined);
     }, 200);
     return () => window.clearTimeout(handle);
@@ -302,6 +307,11 @@ export function ParticipantsPage() {
   return (
     <section className="flex min-w-0 flex-col gap-6">
       <PageTitle>{copy.participants}</PageTitle>
+      <dl className="grid grid-cols-1 gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-3">
+        <Metric label={copy.participants} value={summary ? formatNumber(summary.current, lang, 0) : "—"} />
+        <Metric label={copy.mazeWon} value={summary ? formatNumber(summary.winners, lang, 0) : "—"} />
+        <Metric label={copy.deletedList} value={summary ? formatNumber(summary.deleted, lang, 0) : "—"} />
+      </dl>
       <Sheet>
         <div className="flex flex-col gap-4 border-b border-border px-5 py-4 lg:flex-row lg:items-end">
           <div className="flex flex-wrap gap-2" role="group" aria-label={copy.participants}>
@@ -324,6 +334,7 @@ export function ParticipantsPage() {
         <Table className="min-w-[64rem]">
           <TableHeader>
             <TableRow className="hover:bg-transparent">
+              <TableHead>{copy.recordNumber}</TableHead>
               <TableHead>{copy.name}</TableHead>
               <TableHead>{copy.phone}</TableHead>
               {view === "current" ? <TableHead>{copy.participatedAt}</TableHead> : null}
@@ -337,6 +348,7 @@ export function ParticipantsPage() {
           <TableBody>
             {rows?.data.map((row) => (
               <TableRow key={row.id}>
+                <TableCell className={numeric}><bdi dir="ltr">{formatNumber(row.attemptId ?? row.id, lang, 0)}</bdi></TableCell>
                 <TableCell className="max-w-56 font-medium">
                   <span className="block truncate" title={row.name}>{row.name}</span>
                 </TableCell>
@@ -369,13 +381,16 @@ export function ParticipantsPage() {
           </TableBody>
         </Table>
         {rows && rows.data.length === 0 ? <EmptyNote>{copy.empty}</EmptyNote> : null}
-        {rows && rows.meta.last_page > 1 ? (
+        {rows ? (
           <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border px-5 py-3">
-            <span className="text-sm text-bronze">{copy.page} {formatNumber(page, lang, 0)}</span>
-            <div className="flex items-center gap-2">
-              <Button type="button" variant="outline" size="sm" disabled={page <= 1} onClick={() => setPage((current) => current - 1)}>{copy.prev}</Button>
-              <Button type="button" variant="outline" size="sm" disabled={page >= rows.meta.last_page} onClick={() => setPage((current) => current + 1)}>{copy.next}</Button>
-            </div>
+            <span className="text-sm text-bronze">{copy.count} {formatNumber(rows.meta.total, lang, 0)}</span>
+            {rows.meta.last_page > 1 ? (
+              <div className="flex items-center gap-2">
+                <span className="text-sm text-bronze">{copy.page} {formatNumber(page, lang, 0)}</span>
+                <Button type="button" variant="outline" size="sm" disabled={page <= 1} onClick={() => setPage((current) => current - 1)}>{copy.prev}</Button>
+                <Button type="button" variant="outline" size="sm" disabled={page >= rows.meta.last_page} onClick={() => setPage((current) => current + 1)}>{copy.next}</Button>
+              </div>
+            ) : null}
           </div>
         ) : null}
       </Sheet>

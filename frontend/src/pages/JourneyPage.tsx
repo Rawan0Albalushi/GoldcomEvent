@@ -187,11 +187,11 @@ export function JourneyPage() {
             }}
           />
           <div className="progress-label">{fill(copy.after, { months: formatNumber(shown, lang, 0) })}</div>
-          <p className="note">
-            {ask > 0
-              ? `${formatNumber(ask, lang, 3)} ${lang === "ar" ? "ر.ع." : "OMR"}/${copy.gramUnit}. ${t.disclaimer}`
-              : t.disclaimer}
-          </p>
+          {ask > 0 ? (
+            <p className="note">
+              {`${formatNumber(ask, lang, 3)} ${lang === "ar" ? "ر.ع." : "OMR"}/${copy.gramUnit}`}
+            </p>
+          ) : null}
         </section>
       </div>
       <ExperienceFoot />

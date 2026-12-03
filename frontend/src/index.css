@@ -278,7 +278,8 @@ body:has(.kiosk) {
 }
 html:fullscreen .beam,
 html:-webkit-full-screen .beam {
-  display: none;
+  position: static;
+  margin-top: 36px;
 }
 .beam-logo {
   display: flex;

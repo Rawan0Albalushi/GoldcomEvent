@@ -29,7 +29,9 @@ class ParticipantController extends Controller
             $attempt->setAttribute('rank', $attempt->won ? ($ranks[$attempt->id] ?? null) : null);
         });
 
-        return MazeAttemptResource::collection($attempts);
+        return MazeAttemptResource::collection($attempts)->additional([
+            'summary' => $this->summary(),
+        ]);
     }
 
     public function history(Request $request): AnonymousResourceCollection
@@ -46,7 +48,9 @@ class ParticipantController extends Controller
             ->paginate(25)
             ->withQueryString();
 
-        return DeletedParticipantResource::collection($records);
+        return DeletedParticipantResource::collection($records)->additional([
+            'summary' => $this->summary(),
+        ]);
     }
 
     public function export(Request $request): Response
@@ -92,6 +96,18 @@ class ParticipantController extends Controller
     private function term(Request $request): string
     {
         return str_replace(['%', '_'], '', $request->string('q')->trim()->toString());
+    }
+
+    /**
+     * @return array{current: int, winners: int, deleted: int}
+     */
+    private function summary(): array
+    {
+        return [
+            'current' => MazeAttempt::query()->count(),
+            'winners' => MazeAttempt::query()->where('won', true)->count(),
+            'deleted' => DeletedParticipant::query()->count(),
+        ];
     }
 
     /**

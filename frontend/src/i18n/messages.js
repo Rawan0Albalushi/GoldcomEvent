@@ -7,7 +7,6 @@ export const messages = {
         exitFullscreen: "الخروج من ملء الشاشة",
         home: "الرئيسية",
         backHome: "العودة للرئيسية",
-        disclaimer: "الأرقام للعرض في الجناح، وليست نصيحة استثمارية.",
         unavailable: "تعذر تحميل البيانات الآن.",
         retry: "إعادة المحاولة",
         loading: "جارٍ التحميل",
@@ -294,6 +293,8 @@ export const messages = {
             deletedList: "السجل",
             deletedAt: "وقت الحذف",
             participatedAt: "تاريخ المشاركة",
+            recordNumber: "الرقم",
+            count: "العدد",
         },
     },
     en: {
@@ -304,7 +305,6 @@ export const messages = {
         exitFullscreen: "Exit full screen",
         home: "Home",
         backHome: "Back home",
-        disclaimer: "Figures are for the stand demonstration, not investment advice.",
         unavailable: "The data could not be loaded.",
         retry: "Try again",
         loading: "Loading",
@@ -591,6 +591,8 @@ export const messages = {
             deletedList: "History",
             deletedAt: "Deleted",
             participatedAt: "Participated",
+            recordNumber: "ID",
+            count: "Count",
         },
     },
 };

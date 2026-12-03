@@ -16,6 +16,7 @@ class DeletedParticipantResource extends JsonResource
     {
         return [
             'id' => $this->id,
+            'attemptId' => $this->maze_attempt_id,
             'name' => $this->name,
             'phone' => $this->phone,
             'marketing' => $this->marketing_opt_in,

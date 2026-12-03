@@ -98,6 +98,7 @@ export type MazeStart = {
 
 export type AttemptView = {
   id: number;
+  attemptId?: number;
   name: string;
   phone?: string;
   marketing?: boolean;
