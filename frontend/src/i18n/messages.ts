@@ -241,6 +241,10 @@ export type Messages = {
     delete: string;
     confirmDelete: string;
     cancel: string;
+    currentList: string;
+    deletedList: string;
+    deletedAt: string;
+    participatedAt: string;
   };
 };
 
@@ -536,6 +540,10 @@ export const messages: Record<Lang, Messages> = {
       delete: "حذف",
       confirmDelete: "تأكيد الحذف",
       cancel: "إلغاء",
+      currentList: "الحاليون",
+      deletedList: "السجل",
+      deletedAt: "وقت الحذف",
+      participatedAt: "تاريخ المشاركة",
     },
   },
   en: {
@@ -829,6 +837,10 @@ export const messages: Record<Lang, Messages> = {
       delete: "Delete",
       confirmDelete: "Confirm delete",
       cancel: "Cancel",
+      currentList: "Current",
+      deletedList: "History",
+      deletedAt: "Deleted",
+      participatedAt: "Participated",
     },
   },
 };

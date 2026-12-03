@@ -3,7 +3,9 @@
 namespace App\Http\Controllers\Api\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Resources\DeletedParticipantResource;
 use App\Http\Resources\MazeAttemptResource;
+use App\Models\DeletedParticipant;
 use App\Models\MazeAttempt;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\JsonResponse;
@@ -11,6 +13,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Http\Response;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\DB;
 
 class ParticipantController extends Controller
 {
@@ -29,6 +32,23 @@ class ParticipantController extends Controller
         return MazeAttemptResource::collection($attempts);
     }
 
+    public function history(Request $request): AnonymousResourceCollection
+    {
+        $term = $this->term($request);
+        $records = DeletedParticipant::query()
+            ->when($term !== '', function (Builder $query) use ($term): void {
+                $query->where(function (Builder $inner) use ($term): void {
+                    $inner->where('name', 'like', '%'.$term.'%')
+                        ->orWhere('phone', 'like', '%'.$term.'%');
+                });
+            })
+            ->latest('id')
+            ->paginate(25)
+            ->withQueryString();
+
+        return DeletedParticipantResource::collection($records);
+    }
+
     public function export(Request $request): Response
     {
         $ranks = MazeAttempt::ranksById();
@@ -44,9 +64,12 @@ class ParticipantController extends Controller
         ]);
     }
 
-    public function destroy(MazeAttempt $attempt): JsonResponse
+    public function destroy(Request $request, MazeAttempt $attempt): JsonResponse
     {
-        $attempt->delete();
+        DB::transaction(function () use ($request, $attempt): void {
+            DeletedParticipant::archive($attempt, $request->user()?->id);
+            $attempt->delete();
+        });
 
         return response()->json(['ok' => true]);
     }
@@ -56,7 +79,7 @@ class ParticipantController extends Controller
      */
     private function filtered(Request $request): Builder
     {
-        $term = str_replace(['%', '_'], '', $request->string('q')->trim()->toString());
+        $term = $this->term($request);
 
         return MazeAttempt::query()->when($term !== '', function (Builder $query) use ($term): void {
             $query->where(function (Builder $inner) use ($term): void {
@@ -64,6 +87,11 @@ class ParticipantController extends Controller
                     ->orWhere('phone', 'like', '%'.$term.'%');
             });
         });
+    }
+
+    private function term(Request $request): string
+    {
+        return str_replace(['%', '_'], '', $request->string('q')->trim()->toString());
     }
 
     /**

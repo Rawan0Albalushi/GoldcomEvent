@@ -290,6 +290,10 @@ export const messages = {
             delete: "حذف",
             confirmDelete: "تأكيد الحذف",
             cancel: "إلغاء",
+            currentList: "الحاليون",
+            deletedList: "السجل",
+            deletedAt: "وقت الحذف",
+            participatedAt: "تاريخ المشاركة",
         },
     },
     en: {
@@ -583,6 +587,10 @@ export const messages = {
             delete: "Delete",
             confirmDelete: "Confirm delete",
             cancel: "Cancel",
+            currentList: "Current",
+            deletedList: "History",
+            deletedAt: "Deleted",
+            participatedAt: "Participated",
         },
     },
 };

@@ -21,7 +21,7 @@ import {
 } from "lucide-react";
 import { useLanguage } from "../../i18n/context";
 import { ApiError, api, type AttemptView } from "../../lib/api";
-import { formatClock, formatNumber } from "../../lib/format";
+import { formatClock, formatDateTime, formatNumber } from "../../lib/format";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -263,15 +263,24 @@ export function ParticipantsPage() {
   const [rows, setRows] = useState<Page<AttemptView> | null>(null);
   const [pendingId, setPendingId] = useState<number | null>(null);
   const [reloadKey, setReloadKey] = useState(0);
+  const [view, setView] = useState<"current" | "history">("current");
 
   useEffect(() => {
     const handle = window.setTimeout(() => {
-      void api<Page<AttemptView>>(`/api/admin/participants?q=${encodeURIComponent(query)}&page=${page}`)
+      const path = view === "history" ? "/api/admin/participants/history" : "/api/admin/participants";
+      void api<Page<AttemptView>>(`${path}?q=${encodeURIComponent(query)}&page=${page}`)
         .then(setRows)
         .catch(() => undefined);
     }, 200);
     return () => window.clearTimeout(handle);
-  }, [query, page, reloadKey]);
+  }, [query, page, reloadKey, view]);
+
+  function show(next: "current" | "history") {
+    setView(next);
+    setPage(1);
+    setPendingId(null);
+    setRows(null);
+  }
 
   async function remove(id: number) {
     const aloneOnPage = rows?.data.length === 1;
@@ -294,29 +303,35 @@ export function ParticipantsPage() {
     <section className="flex min-w-0 flex-col gap-6">
       <PageTitle>{copy.participants}</PageTitle>
       <Sheet>
-        <div className="flex flex-col gap-4 border-b border-border px-5 py-4 sm:flex-row sm:items-end">
-          <div className="flex min-w-0 flex-1 flex-col gap-2 sm:max-w-sm">
+        <div className="flex flex-col gap-4 border-b border-border px-5 py-4 lg:flex-row lg:items-end">
+          <div className="flex flex-wrap gap-2" role="group" aria-label={copy.participants}>
+            <Button type="button" variant={view === "current" ? "default" : "outline"} aria-pressed={view === "current"} onClick={() => show("current")}>{copy.currentList}</Button>
+            <Button type="button" variant={view === "history" ? "default" : "outline"} aria-pressed={view === "history"} onClick={() => show("history")}>{copy.deletedList}</Button>
+          </div>
+          <div className="flex min-w-0 flex-1 flex-col gap-2 sm:max-w-sm lg:ms-auto">
             <Label htmlFor="participant-search">{copy.search}</Label>
             <Input id="participant-search" value={query} onChange={(event) => { setQuery(event.target.value); setPage(1); }} />
           </div>
-          <Button asChild className="shrink-0 sm:ms-auto">
-            <a href={`/api/admin/participants/export?q=${encodeURIComponent(query)}`}>
-              <Download aria-hidden="true" strokeWidth={1.75} />
-              {copy.export}
-            </a>
-          </Button>
+          {view === "current" ? (
+            <Button asChild className="shrink-0">
+              <a href={`/api/admin/participants/export?q=${encodeURIComponent(query)}`}>
+                <Download aria-hidden="true" strokeWidth={1.75} />
+                {copy.export}
+              </a>
+            </Button>
+          ) : null}
         </div>
-        <Table className="min-w-[52rem]">
+        <Table className="min-w-[64rem]">
           <TableHeader>
             <TableRow className="hover:bg-transparent">
               <TableHead>{copy.name}</TableHead>
               <TableHead>{copy.phone}</TableHead>
-              <TableHead>{copy.marketing}</TableHead>
+              {view === "current" ? <TableHead>{copy.participatedAt}</TableHead> : null}
               <TableHead>{copy.steps}</TableHead>
               <TableHead>{copy.time}</TableHead>
               <TableHead>{copy.result}</TableHead>
               <TableHead>{copy.rank}</TableHead>
-              <TableHead>{copy.delete}</TableHead>
+              <TableHead>{view === "history" ? copy.deletedAt : copy.delete}</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -326,7 +341,9 @@ export function ParticipantsPage() {
                   <span className="block truncate" title={row.name}>{row.name}</span>
                 </TableCell>
                 <TableCell className="whitespace-nowrap"><bdi dir="ltr">{row.phone}</bdi></TableCell>
-                <TableCell className="whitespace-nowrap">{row.marketing ? copy.yes : copy.no}</TableCell>
+                {view === "current" ? (
+                  <TableCell className={numeric}><bdi dir="ltr">{row.startedAt ? formatDateTime(row.startedAt) : "—"}</bdi></TableCell>
+                ) : null}
                 <TableCell className={numeric}><bdi dir="ltr">{row.steps != null ? formatNumber(row.steps, lang, 0) : "—"}</bdi></TableCell>
                 <TableCell className={numeric}><bdi dir="ltr">{row.timeMs != null ? formatClock(row.timeMs, lang) : "—"}</bdi></TableCell>
                 <TableCell>
@@ -335,8 +352,10 @@ export function ParticipantsPage() {
                   </Badge>
                 </TableCell>
                 <TableCell className={numeric}><bdi dir="ltr">{row.rank != null ? formatNumber(row.rank, lang, 0) : "—"}</bdi></TableCell>
-                <TableCell>
-                  {pendingId === row.id ? (
+                <TableCell className={view === "history" ? numeric : undefined}>
+                  {view === "history" ? (
+                    <bdi dir="ltr">{row.deletedAt ? formatDateTime(row.deletedAt) : "—"}</bdi>
+                  ) : pendingId === row.id ? (
                     <div className="-ms-3 flex flex-wrap justify-start gap-2">
                       <Button type="button" variant="destructive" size="sm" onClick={() => void remove(row.id)}>{copy.confirmDelete}</Button>
                       <Button type="button" variant="ghost" size="sm" onClick={() => setPendingId(null)}>{copy.cancel}</Button>

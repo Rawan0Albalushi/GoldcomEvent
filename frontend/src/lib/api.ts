@@ -107,6 +107,7 @@ export type AttemptView = {
   timeMs: number | null;
   won: boolean | null;
   rank: number | null;
+  deletedAt?: string | null;
 };
 
 export type MonthlyPrices = {
