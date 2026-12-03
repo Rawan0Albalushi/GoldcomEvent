@@ -7,7 +7,6 @@ export const messages = {
         exitFullscreen: "الخروج من ملء الشاشة",
         home: "الرئيسية",
         backHome: "العودة للرئيسية",
-        disclaimer: "الأرقام للعرض في الجناح، وليست نصيحة استثمارية.",
         unavailable: "تعذر تحميل البيانات الآن.",
         retry: "إعادة المحاولة",
         loading: "جارٍ التحميل",
@@ -43,6 +42,8 @@ export const messages = {
             qr: "رمز تحميل التطبيق",
             knowledge: "المعرفة الشرعية",
             knowledgeLead: "أسئلة عن القبض، الزكاة، وضوابط البيع.",
+            winners: "عرض الفائزين",
+            close: "إغلاق",
         },
         sharia: {
             title: "المعرفة الشرعية",
@@ -63,27 +64,23 @@ export const messages = {
                     },
                     {
                         question: "ما الفرق بين أن يكون لك ذهب مخصص باسمك ووزنه ورقمه التسلسلي، وبين أن يكون رصيداً عاماً غير محدد؟",
-                        answer: "القبض الشرعي يكون باستلام السبيكة فعليًا أو بتخصيصها لك وتمكينك من التصرف بها.",
+                        answer: "في تخصيص الذهب تكون السبيكة معيّنة ومحددة الوزن والرقم التسلسلي، مملوكة لك وحدك لا يتصرف فيها غيرك، أما الرصيد العام فهو حصة شائعة لا تتعيّن فيه لك سبيكة محددة.",
                     },
                 ],
                 allocation: [
                     {
                         question: "ما معنى أن تكون السبيكة مخصّصة لك بعينها؟",
-                        answer: "أي أن تكون السبيكة محددة باسمك ووزنها ورقمها التسلسلي، وتكون ملكًا لك وحدك.",
+                        answer: "أي أن تكون السبيكة معيّنة الوزن والرقم التسلسلي ومملوكة لك وحدك فلا يتصرف فيها غيرك.",
                     },
                     {
                         question: "لو اشتريت سبيكة ذهب أونلاين، متى يتحقق القبض الشرعي وتصبح ملكيتك كاملة للتصرف بها؟",
-                        answer: "عند تخصيص السبيكة باسمك وتمكينك من استلامها أو التصرف بها فعليًا.",
+                        answer: "عند تخصيص السبيكة باسمك وتمكينك من استلامها أو التصرف بها.",
                     },
                 ],
                 zakat: [
                     {
                         question: "متى تجب الزكاة في الذهب؟",
-                        answer: "تجب الزكاة إذا بلغ الذهب النصاب (85 جرامًا تقريبًا) ومرّ عليه حول هجري كامل، ومقدارها 2.5%.",
-                    },
-                    {
-                        question: "ما الفرق بين أن يكون لك ذهب مخصص باسمك ووزنه ورقمه التسلسلي، وبين أن يكون رصيداً عاماً غير محدد؟",
-                        answer: "التخصيص يثبت ملكيتك لسبيكة محددة، أما الرصيد العام فلا يحدد سبيكة بعينها.",
+                        answer: "تجب الزكاة إذا بلغ الذهب النصاب (85 جرامًا تقريبًا من عيار 24) ومرّ عليه حول هجري كامل، ومقدارها 2.5%.",
                     },
                 ],
                 storage: [
@@ -103,7 +100,7 @@ export const messages = {
                     },
                     {
                         question: "عند بيع الذهب أو شرائه مقابل النقد، ما أبرز الضوابط التي تضمن سلامة المعاملة شرعاً؟",
-                        answer: "يشترط التقابض الفوري، مع وضوح وزن الذهب وعياره وسعره دون تأجيل.",
+                        answer: "يشترط التقابض الفوري قبضًا حقيقيًّا أو حكميًّا، مع وضوح وزن الذهب وعياره وسعره.",
                     },
                 ],
             },
@@ -288,6 +285,12 @@ export const messages = {
             delete: "حذف",
             confirmDelete: "تأكيد الحذف",
             cancel: "إلغاء",
+            currentList: "الحاليون",
+            deletedList: "السجل",
+            deletedAt: "وقت الحذف",
+            participatedAt: "تاريخ المشاركة",
+            recordNumber: "الرقم",
+            count: "العدد",
         },
     },
     en: {
@@ -298,7 +301,6 @@ export const messages = {
         exitFullscreen: "Exit full screen",
         home: "Home",
         backHome: "Back home",
-        disclaimer: "Figures are for the stand demonstration, not investment advice.",
         unavailable: "The data could not be loaded.",
         retry: "Try again",
         loading: "Loading",
@@ -334,6 +336,8 @@ export const messages = {
             qr: "App download code",
             knowledge: "Shariah answers",
             knowledgeLead: "Possession, zakat, storage, and sale.",
+            winners: "Show winners",
+            close: "Close",
         },
         sharia: {
             title: "Shariah answers",
@@ -354,27 +358,23 @@ export const messages = {
                     },
                     {
                         question: "What is the difference between gold allocated in your name, with its weight and serial number, and an unspecified general balance?",
-                        answer: "Valid possession is receiving the bar physically, or allocating it to you and enabling you to dispose of it.",
+                        answer: "Allocated gold is a bar specified by weight and serial number, owned by you alone so no one else may dispose of it. A general balance is an undivided share that does not assign you a specific bar.",
                     },
                 ],
                 allocation: [
                     {
                         question: "What does it mean for a bar to be allocated to you specifically?",
-                        answer: "The bar is identified by your name, its weight, and its serial number, and it belongs to you alone.",
+                        answer: "The bar is specified by weight and serial number, and it belongs to you alone so no one else may dispose of it.",
                     },
                     {
                         question: "If you buy a gold bar online, when is possession complete so you fully own it and can dispose of it?",
-                        answer: "When the bar is allocated in your name and you can receive it or dispose of it in practice.",
+                        answer: "When the bar is allocated in your name and you can receive it or dispose of it.",
                     },
                 ],
                 zakat: [
                     {
                         question: "When is zakat due on gold?",
-                        answer: "Zakat is due when the gold reaches the nisab (about 85 grams) and a full lunar year has passed. The rate is 2.5%.",
-                    },
-                    {
-                        question: "What is the difference between gold allocated in your name, with its weight and serial number, and an unspecified general balance?",
-                        answer: "Allocation establishes your ownership of a specific bar. A general balance does not identify a particular bar.",
+                        answer: "Zakat is due when the gold reaches the nisab (about 85 grams of 24 karat) and a full lunar year has passed. The rate is 2.5%.",
                     },
                 ],
                 storage: [
@@ -394,7 +394,7 @@ export const messages = {
                     },
                     {
                         question: "When gold is bought or sold for cash, what keeps the transaction sound?",
-                        answer: "The exchange must be immediate, with the weight, karat, and price clear, and without deferral.",
+                        answer: "Immediate possession is required, whether actual or constructive, with the weight, karat, and price made clear.",
                     },
                 ],
             },
@@ -579,6 +579,12 @@ export const messages = {
             delete: "Delete",
             confirmDelete: "Confirm delete",
             cancel: "Cancel",
+            currentList: "Current",
+            deletedList: "History",
+            deletedAt: "Deleted",
+            participatedAt: "Participated",
+            recordNumber: "ID",
+            count: "Count",
         },
     },
 };

@@ -98,6 +98,7 @@ export type MazeStart = {
 
 export type AttemptView = {
   id: number;
+  attemptId?: number;
   name: string;
   phone?: string;
   marketing?: boolean;
@@ -107,6 +108,7 @@ export type AttemptView = {
   timeMs: number | null;
   won: boolean | null;
   rank: number | null;
+  deletedAt?: string | null;
 };
 
 export type MonthlyPrices = {

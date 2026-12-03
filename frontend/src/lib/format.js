@@ -52,6 +52,19 @@ export function formatMonth(year, month, lang) {
         year: "numeric",
     }).format(new Date(year, month - 1, 1));
 }
+export function formatDateTime(value) {
+    const parts = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Asia/Muscat",
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+        hourCycle: "h23",
+    }).formatToParts(new Date(value));
+    const part = (type) => parts.find((item) => item.type === type)?.value ?? "";
+    return `${part("day")}/${part("month")}/${part("year")} ${part("hour")}:${part("minute")}`;
+}
 export function formatAxis(value, lang) {
     if (Math.abs(value) >= 10000) {
         return numeric(lang, {

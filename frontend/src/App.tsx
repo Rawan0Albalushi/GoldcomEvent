@@ -1,4 +1,5 @@
-import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import { useLayoutEffect } from "react";
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { KioskShell } from "./components/KioskShell";
 import { LanguageProvider } from "./i18n/language";
 import { KioskProvider } from "./kiosk/context";
@@ -18,11 +19,41 @@ import {
   SettingsPage,
 } from "./pages/admin/AdminPages";
 
+function ScrollToTop() {
+  const { pathname } = useLocation();
+
+  useLayoutEffect(() => {
+    const previous = window.history.scrollRestoration;
+    window.history.scrollRestoration = "manual";
+    return () => {
+      window.history.scrollRestoration = previous;
+    };
+  }, []);
+
+  useLayoutEffect(() => {
+    const reset = () => {
+      window.scrollTo(0, 0);
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+      document.querySelectorAll("main").forEach((node) => {
+        node.scrollTop = 0;
+      });
+    };
+
+    reset();
+    const frame = window.requestAnimationFrame(reset);
+    return () => window.cancelAnimationFrame(frame);
+  }, [pathname]);
+
+  return null;
+}
+
 export default function App() {
   return (
     <LanguageProvider>
       <KioskProvider>
         <BrowserRouter>
+          <ScrollToTop />
           <Routes>
             <Route element={<KioskShell />}>
               <Route index element={<HomePage />} />

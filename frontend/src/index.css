@@ -278,7 +278,8 @@ body:has(.kiosk) {
 }
 html:fullscreen .beam,
 html:-webkit-full-screen .beam {
-  display: none;
+  position: static;
+  margin-top: 36px;
 }
 .beam-logo {
   display: flex;
@@ -393,7 +394,7 @@ html:-webkit-full-screen .beam {
 .choice:active,
 .control:active,
 .primary:active,
-.tile:active,
+.tile:active:not(:has(.tile-winners:active)),
 .rate:active,
 .knowledge:active,
 .sharia-topic:active {
@@ -434,14 +435,20 @@ html:-webkit-full-screen .beam {
   margin-inline: auto;
   padding-block: clamp(2rem, 1.1rem + 1.6vw, 3.25rem) clamp(1.5rem, 0.9rem + 1vw, 2.5rem);
   padding-inline: 4vw;
-  animation: enter 0.35s ease both;
+  justify-content: center;
+  justify-content: safe center;
   container: experience / inline-size;
 }
-.experience > :first-child {
-  margin-top: auto;
+.experience > * {
+  animation: block-in 260ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
 }
-.experience > :last-child {
-  margin-bottom: auto;
+.experience > :nth-child(2) { animation-delay: 45ms; }
+.experience > :nth-child(3) { animation-delay: 90ms; }
+.experience > :nth-child(4) { animation-delay: 135ms; }
+.experience > :nth-child(n + 5) { animation-delay: 170ms; }
+@keyframes block-in {
+  from { opacity: 0; clip-path: inset(0 0 100% 0); }
+  to { opacity: 1; clip-path: inset(0); }
 }
 .kiosk > main {
   position: relative;
@@ -481,8 +488,8 @@ html:-webkit-full-screen .beam {
   to { transform: translate3d(var(--drift), 108vh, 0) rotate(calc(var(--tilt) + 10deg)); }
 }
 @keyframes enter {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: none; }
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 .intro {
   display: flex;
@@ -900,6 +907,114 @@ html:-webkit-full-screen .beam {
   width: 22px;
   height: 22px;
 }
+.tile-link {
+  color: inherit;
+  text-decoration: none;
+}
+.tile-link::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+}
+.tile:has(.tile-link:focus-visible) {
+  outline: 3px solid #cb844b;
+  outline-offset: 3px;
+}
+.tile-link:focus-visible {
+  outline: none;
+}
+.tile-end {
+  grid-area: arrow;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.tile-winners {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  place-items: center;
+  border: 1px solid #aa6537;
+  border-radius: 50%;
+  background: #d8bc75;
+  color: #493220;
+  padding: 0;
+}
+.tile-winners svg {
+  width: 20px;
+  height: 20px;
+}
+.tile-winners:focus-visible {
+  outline-offset: -3px;
+}
+.tile-winners:active {
+  transform: scale(0.96);
+}
+@media (hover: hover) {
+  .tile-winners:hover {
+    border-color: #493220;
+    background: #493220;
+    color: #fff9ee;
+  }
+}
+.maze-dialog.winners-dialog {
+  width: min(100%, 36rem);
+}
+.winners-dialog .maze-podium {
+  margin-top: 0.5rem;
+}
+.winners-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.winners-dialog h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+}
+.winners-dialog h2 svg {
+  width: 1.35rem;
+  height: 1.35rem;
+  flex: none;
+  color: #aa6537;
+}
+.winners-close {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  place-items: center;
+  margin-top: -0.2rem;
+  border: 1px solid #cdb99e;
+  border-radius: 50%;
+  background: transparent;
+  color: #493220;
+  padding: 0;
+}
+.winners-close svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+.winners-close:active {
+  background: #f3e6d4;
+}
+.winners-status {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+@media (hover: hover) {
+  .winners-close:hover {
+    background: #f6f0e6;
+  }
+}
 
 .knowledge {
   display: flex;
@@ -1009,7 +1124,7 @@ html:-webkit-full-screen .beam {
   border-radius: 18px;
   background: #fffdf8;
   box-shadow: 0 8px 28px #4932200f;
-  animation: enter 0.35s ease both;
+  animation: enter 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 .sharia-sheet h2 {
   margin: 0 0 1.35rem;
