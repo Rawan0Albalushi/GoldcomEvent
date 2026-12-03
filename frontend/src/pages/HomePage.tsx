@@ -24,9 +24,9 @@ export function HomePage() {
   }, [boot]);
 
   const experiences = [
-    { to: "/maze", title: copy.maze, lead: copy.mazeLead, image: "/brand/identity/متاهه.png" },
+    { to: "/maze", title: copy.maze, lead: copy.mazeLead, image: "/brand/identity/maze.png" },
     { to: "/journey", title: copy.journey, lead: copy.journeyLead, image: "/brand/identity/sabika.png" },
-    { to: "/invest", title: copy.invest, lead: copy.investLead, image: "/brand/identity/محاكاة.png" },
+    { to: "/invest", title: copy.invest, lead: copy.investLead, image: "/brand/identity/invest.png" },
   ];
 
   return (
