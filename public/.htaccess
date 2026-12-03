@@ -18,6 +18,11 @@
     RewriteCond %{REQUEST_URI} (.+)/$
     RewriteRule ^ %1 [L,R=301]
 
+    # The built SPA ships its own index.html alongside Laravel's index.php;
+    # force the root request through the front controller instead of
+    # letting the server's DirectoryIndex pick between the two.
+    RewriteRule ^$ index.php [L]
+
     # Send Requests To Front Controller...
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteCond %{REQUEST_FILENAME} !-f
