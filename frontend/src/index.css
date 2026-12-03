@@ -435,14 +435,20 @@ html:-webkit-full-screen .beam {
   margin-inline: auto;
   padding-block: clamp(2rem, 1.1rem + 1.6vw, 3.25rem) clamp(1.5rem, 0.9rem + 1vw, 2.5rem);
   padding-inline: 4vw;
-  animation: enter 0.35s ease both;
+  justify-content: center;
+  justify-content: safe center;
   container: experience / inline-size;
 }
-.experience > :first-child {
-  margin-top: auto;
+.experience > * {
+  animation: block-in 260ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
 }
-.experience > :last-child {
-  margin-bottom: auto;
+.experience > :nth-child(2) { animation-delay: 45ms; }
+.experience > :nth-child(3) { animation-delay: 90ms; }
+.experience > :nth-child(4) { animation-delay: 135ms; }
+.experience > :nth-child(n + 5) { animation-delay: 170ms; }
+@keyframes block-in {
+  from { opacity: 0; clip-path: inset(0 0 100% 0); }
+  to { opacity: 1; clip-path: inset(0); }
 }
 .kiosk > main {
   position: relative;
@@ -482,8 +488,8 @@ html:-webkit-full-screen .beam {
   to { transform: translate3d(var(--drift), 108vh, 0) rotate(calc(var(--tilt) + 10deg)); }
 }
 @keyframes enter {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: none; }
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 .intro {
   display: flex;
@@ -1118,7 +1124,7 @@ html:-webkit-full-screen .beam {
   border-radius: 18px;
   background: #fffdf8;
   box-shadow: 0 8px 28px #4932200f;
-  animation: enter 0.35s ease both;
+  animation: enter 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 .sharia-sheet h2 {
   margin: 0 0 1.35rem;
