@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Resources\MazeAttemptResource;
 use App\Models\MazeAttempt;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Http\Response;
@@ -41,6 +42,13 @@ class ParticipantController extends Controller
             'Content-Type' => 'application/vnd.ms-excel; charset=UTF-8',
             'Content-Disposition' => 'attachment; filename="goldcom-participants.xls"',
         ]);
+    }
+
+    public function destroy(MazeAttempt $attempt): JsonResponse
+    {
+        $attempt->delete();
+
+        return response()->json(['ok' => true]);
     }
 
     /**

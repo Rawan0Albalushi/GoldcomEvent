@@ -29,6 +29,7 @@ Route::prefix('api')->group(function () {
         Route::get('/stats', [DashboardController::class, 'show']);
         Route::get('/participants', [ParticipantController::class, 'index']);
         Route::get('/participants/export', [ParticipantController::class, 'export']);
+        Route::delete('/participants/{attempt}', [ParticipantController::class, 'destroy']);
         Route::get('/game', [GameController::class, 'show']);
         Route::put('/game', [GameController::class, 'update']);
         Route::get('/prices', [PriceController::class, 'index']);

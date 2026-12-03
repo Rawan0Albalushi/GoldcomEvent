@@ -51,6 +51,8 @@ export type Messages = {
     qr: string;
     knowledge: string;
     knowledgeLead: string;
+    winners: string;
+    close: string;
   };
   sharia: {
     title: string;
@@ -287,6 +289,8 @@ export const messages: Record<Lang, Messages> = {
       qr: "رمز تحميل التطبيق",
       knowledge: "المعرفة الشرعية",
       knowledgeLead: "أسئلة عن القبض، الزكاة، وضوابط البيع.",
+      winners: "عرض الفائزين",
+      close: "إغلاق",
     },
     sharia: {
       title: "المعرفة الشرعية",
@@ -578,6 +582,8 @@ export const messages: Record<Lang, Messages> = {
       qr: "App download code",
       knowledge: "Shariah answers",
       knowledgeLead: "Possession, zakat, storage, and sale.",
+      winners: "Show winners",
+      close: "Close",
     },
     sharia: {
       title: "Shariah answers",

@@ -261,6 +261,8 @@ export function ParticipantsPage() {
   const [query, setQuery] = useState("");
   const [page, setPage] = useState(1);
   const [rows, setRows] = useState<Page<AttemptView> | null>(null);
+  const [pendingId, setPendingId] = useState<number | null>(null);
+  const [reloadKey, setReloadKey] = useState(0);
 
   useEffect(() => {
     const handle = window.setTimeout(() => {
@@ -269,7 +271,22 @@ export function ParticipantsPage() {
         .catch(() => undefined);
     }, 200);
     return () => window.clearTimeout(handle);
-  }, [query, page]);
+  }, [query, page, reloadKey]);
+
+  async function remove(id: number) {
+    const aloneOnPage = rows?.data.length === 1;
+    try {
+      await api(`/api/admin/participants/${id}`, { method: "DELETE" });
+      setPendingId(null);
+      if (aloneOnPage && page > 1) {
+        setPage((current) => current - 1);
+      } else {
+        setReloadKey((current) => current + 1);
+      }
+    } catch (error) {
+      if (error instanceof ApiError) setPendingId(null);
+    }
+  }
 
   const numeric = "whitespace-nowrap tabular-nums";
 
@@ -299,6 +316,7 @@ export function ParticipantsPage() {
               <TableHead>{copy.time}</TableHead>
               <TableHead>{copy.result}</TableHead>
               <TableHead>{copy.rank}</TableHead>
+              <TableHead>{copy.delete}</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -317,6 +335,16 @@ export function ParticipantsPage() {
                   </Badge>
                 </TableCell>
                 <TableCell className={numeric}><bdi dir="ltr">{row.rank != null ? formatNumber(row.rank, lang, 0) : "—"}</bdi></TableCell>
+                <TableCell>
+                  {pendingId === row.id ? (
+                    <div className="-ms-3 flex flex-wrap justify-start gap-2">
+                      <Button type="button" variant="destructive" size="sm" onClick={() => void remove(row.id)}>{copy.confirmDelete}</Button>
+                      <Button type="button" variant="ghost" size="sm" onClick={() => setPendingId(null)}>{copy.cancel}</Button>
+                    </div>
+                  ) : (
+                    <Button className="-ms-3" type="button" variant="ghost" size="sm" onClick={() => setPendingId(row.id)}>{copy.delete}</Button>
+                  )}
+                </TableCell>
               </TableRow>
             ))}
           </TableBody>
